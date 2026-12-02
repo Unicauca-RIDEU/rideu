@@ -8,8 +8,7 @@ export default function Pie() {
       <p>
         <Link className="pie-enlace" to="/ayuda">
           ¿Necesitas ayuda?
-        </Link>{" "}
-        · Privacidad y condiciones
+        </Link>
       </p>
     </footer>
   );

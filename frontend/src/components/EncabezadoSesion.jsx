@@ -7,9 +7,9 @@ import { cerrarSesion } from "../services/auth.js";
 // Encabezado de las pantallas con sesión: marca, navegación principal y menú de la persona conectada
 // (vehículo, ayuda y cierre de sesión). «activo» indica la sección a la que pertenece la pantalla.
 export default function EncabezadoSesion({ usuario, activo }) {
-  const nombre = usuario?.nombre?.trim() || "Tu perfil";
+  const nombreCompleto = usuario?.nombre?.trim() || "";
   return (
-    <header className="barra perfil-barra">
+    <header className="barra perfil-barra encabezado-sesion">
       <Link to="/panel" className="marca">
         <span className="marca-icono">
           <IconoAuto />
@@ -19,15 +19,15 @@ export default function EncabezadoSesion({ usuario, activo }) {
           <small>Universidad del Cauca</small>
         </span>
       </Link>
-      <div className="perfil-nav">
-        <EnlacesNavegacion activo={activo} />
-        <MenuUsuario nombre={nombre} correo={usuario?.correo} />
-      </div>
+      <EnlacesNavegacion activo={activo} />
+      <MenuUsuario nombreCompleto={nombreCompleto} correo={usuario?.correo} />
     </header>
   );
 }
 
-function MenuUsuario({ nombre, correo }) {
+function MenuUsuario({ nombreCompleto, correo }) {
+  // En el botón solo se muestra el primer nombre; las iniciales salen del nombre completo.
+  const nombre = nombreCompleto.split(/\s+/)[0] || "Tu perfil";
   const [abierto, setAbierto] = useState(false);
   const [saliendo, setSaliendo] = useState(false);
   const contenedor = useRef(null);
@@ -72,7 +72,7 @@ function MenuUsuario({ nombre, correo }) {
         onClick={() => setAbierto((valor) => !valor)}
       >
         <span className="avatar" aria-hidden="true">
-          {iniciales(nombre)}
+          {iniciales(nombreCompleto)}
         </span>
         <strong>{nombre}</strong>
         <svg className="chevron" viewBox="0 0 24 24" aria-hidden="true">

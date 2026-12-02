@@ -76,10 +76,8 @@ export default function Vehiculo() {
     };
   }, [usuarioSesion?.estado, navigate]);
 
-  const nombre = usuario?.nombre?.trim() || "Tu perfil";
-  const siglas = iniciales(usuario?.nombre);
-  const resumen = resumenVehiculo(datos);
-  const capacidad = Number(datos.capacidadPasajeros);
+  // Resumen de lo guardado (no de lo que se está escribiendo).
+  const resumen = resumenVehiculo(inicial);
 
   function cambiar(evento) {
     const { name, value } = evento.target;
@@ -132,65 +130,40 @@ export default function Vehiculo() {
 
   return (
     <div className="pantalla perfil">
-      <EncabezadoSesion usuario={usuario} />
+      <EncabezadoSesion usuario={usuario} activo="Mi vehículo" />
 
       <main className="perfil-cuerpo">
-        <EncabezadoPagina
-          titulo="Mi vehículo"
-          intro={
-            guardado
-              ? "Comparte el camino con tus datos al día."
-              : "Registra tu vehículo y tu licencia vigente para habilitarte como conductor y publicar trayectos."
-          }
-          volver={volver}
-        />
+        {/* Encabezado, estado y formulario comparten la misma columna centrada. */}
+        <div className="vehiculo-columna">
+          <EncabezadoPagina
+            titulo="Mi vehículo"
+            intro={
+              guardado
+                ? "Comparte el camino con tus datos al día."
+                : "Registra tu vehículo y tu licencia vigente para habilitarte como conductor y publicar trayectos."
+            }
+            volver={volver}
+          />
 
-        <div className="perfil-grid">
-          <aside className="perfil-lado">
-            <section className="tarjeta tarjeta-persona">
-              <div className="persona-fila">
-                <div className="persona">
-                  <span className="avatar" aria-hidden="true">
-                    {siglas}
-                  </span>
-                  <span>
-                    <strong>{nombre}</strong>
-                    <small>Como conductor</small>
-                  </span>
-                </div>
-                <p className={guardado ? "chip chip-ok" : "chip"}>
-                  <i />
-                  {guardado ? "Habilitado" : "No habilitado"}
-                </p>
-              </div>
-              {resumen ? <p className="resumen-vehiculo">{resumen}</p> : null}
-              {Number.isInteger(capacidad) && capacidad > 0 ? (
-                <p className="resumen-vehiculo">Capacidad: {capacidad} pasajeros</p>
-              ) : null}
-            </section>
-
-            {guardado ? (
-              <>
-                <Aviso tono="exito" icono>
-                  Vehículo guardado. Ya puedes publicar trayectos.
-                </Aviso>
-                {/* Si llegó desde Publicar, continuar es la acción principal. */}
-                <Boton variante={desdePublicar ? "primario" : "secundario"} to="/trayectos/publicar">
-                  {desdePublicar ? "Continuar a publicar trayecto" : "Ir a publicar trayecto"}
-                </Boton>
-              </>
-            ) : (
-              <ol className="pasos-habilitacion">
-                <li>Registra tu vehículo.</li>
-                <li>Agrega tu licencia vigente.</li>
-                <li>Publica tus trayectos.</li>
-              </ol>
-            )}
-
-            <p className="pista-lado">
-              Tu información ayuda a la comunidad a reconocer el vehículo antes de viajar.
+          <section
+            className={guardado ? "vehiculo-estado vehiculo-estado-ok" : "vehiculo-estado"}
+            aria-live="polite"
+          >
+            <p>
+              <strong>{guardado ? "✓ Habilitado como conductor" : "Aún no estás habilitado como conductor"}</strong>
+              <span>
+                {guardado
+                  ? resumen || "Ya puedes publicar trayectos."
+                  : "Completa los dos pasos y guarda para poder publicar trayectos."}
+              </span>
             </p>
-          </aside>
+            {guardado ? (
+              /* Si llegó desde Publicar, continuar es la acción principal. */
+              <Boton variante={desdePublicar ? "primario" : "secundario"} to="/trayectos/publicar">
+                {desdePublicar ? "Continuar a publicar trayecto" : "Publicar trayecto"} →
+              </Boton>
+            ) : null}
+          </section>
 
           <form className="perfil-form" onSubmit={enviar} noValidate>
             {mensaje && !exito ? <Aviso tono="error">{mensaje}</Aviso> : null}
@@ -247,7 +220,7 @@ export default function Vehiculo() {
                 />
               </div>
               <p className="pista">
-                No incluye a la conductora. Podrás ofrecer hasta 4 cupos por trayecto.
+                No incluye al conductor. Podrás ofrecer hasta 4 cupos por trayecto.
               </p>
             </section>
 
@@ -278,20 +251,22 @@ export default function Vehiculo() {
               </p>
             </section>
 
-            <Boton
-              className="boton-guardar"
-              type="submit"
-              icono={<IconoCheck />}
-              cargando={enviando}
-              textoCargando="Guardando…"
-            >
-              Guardar vehículo
-            </Boton>
-            <BotonCancelar
-              hayCambios={hayCambios(datos, inicial)}
-              onCancelar={() => navigate("/panel")}
-              disabled={enviando}
-            />
+            <div className="vehiculo-acciones">
+              <BotonCancelar
+                hayCambios={hayCambios(datos, inicial)}
+                onCancelar={() => navigate("/panel")}
+                disabled={enviando}
+              />
+              <Boton
+                className="boton-guardar"
+                type="submit"
+                icono={<IconoCheck />}
+                cargando={enviando}
+                textoCargando="Guardando…"
+              >
+                Guardar vehículo
+              </Boton>
+            </div>
           </form>
         </div>
       </main>
@@ -331,16 +306,9 @@ function Campo({
   );
 }
 
-function iniciales(nombre) {
-  const partes = (nombre || "").trim().split(/\s+/).filter(Boolean);
-  if (partes.length === 0) return "RU";
-  if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
-  return `${partes[0][0]}${partes[1][0]}`.toUpperCase();
-}
-
 function resumenVehiculo(datos) {
   const modelo = [datos.marca.trim(), datos.modelo.trim()].filter(Boolean).join(" ");
-  return [modelo, datos.color.trim(), datos.placa.trim()].filter(Boolean).join(" · ");
+  return [modelo, datos.color.trim(), datos.placa.trim().toUpperCase()].filter(Boolean).join(" · ");
 }
 
 function marcarHabilitado(usuario, setUsuario) {

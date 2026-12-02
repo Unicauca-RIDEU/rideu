@@ -6,6 +6,7 @@ const ENLACES = [
   { nombre: "Buscar", ruta: "/trayectos/buscar" },
   { nombre: "Publicar", ruta: "/trayectos/publicar" },
   { nombre: "Historial", ruta: "/historial" },
+  { nombre: "Mi vehículo", ruta: "/perfil/vehiculo" },
 ];
 
 export default function EnlacesNavegacion({ activo }) {
