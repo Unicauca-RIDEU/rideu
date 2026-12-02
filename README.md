@@ -121,6 +121,7 @@ npm run build --prefix frontend
 
 | Ruta | Historia | Requiere sesión |
 | --- | --- | --- |
+| `/` | HU02 | No (con sesión lleva a `/panel`; sin sesión, a `/registro`) |
 | `/registro` | HU01 | No |
 | `/registro/verificacion` | HU01 | No |
 | `/login` | HU02 | No |
@@ -133,7 +134,8 @@ npm run build --prefix frontend
 | `/reservas/cancelar` | HU08 | Sí |
 | `/reservas/contacto-conductor` | HU10 | Sí |
 | `/trayectos/pasajeros/contacto` | HU11 | Sí |
-| `/historial` | HU09 | Sí |
+| `/historial` | HU09 | Sí (pestañas `?vista=pasajero` y `?vista=conductor`) |
+| `/ayuda` | — | No (preguntas frecuentes, desde el pie y el menú de usuario) |
 
 ## API
 

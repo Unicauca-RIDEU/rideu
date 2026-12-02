@@ -24,8 +24,8 @@ Dependencias: HU01 → HU02 → HU03 → HU04 → HU05 · HU06 → HU07 → HU08
 
 | Carpeta | Contenido | Versión vigente |
 | --- | --- | --- |
-| [backlog](backlog/) | Product Backlog y Planning Poker | v1.7 |
-| [historias-usuario](historias-usuario/) | Historias de usuario y criterios de aceptación (Dado / Cuando / Entonces) | v1.3 |
+| [backlog](backlog/) | Product Backlog y Planning Poker | v1.8 |
+| [historias-usuario](historias-usuario/) | Historias de usuario y criterios de aceptación (Dado / Cuando / Entonces) | v1.4 |
 | [storymapping](storymapping/) | Mapa de historias de usuario | — |
 | [pruebas-funcionales](pruebas-funcionales/) | Casos de prueba funcionales, un documento Word y un registro Excel por sprint | Ver la tabla siguiente |
 | [pruebas-unitarias](pruebas-unitarias/) | Registro y trazabilidad de las pruebas unitarias (UT-NN) y de los casos de ajuste (CU-NN) | — |
@@ -34,12 +34,10 @@ Dependencias: HU01 → HU02 → HU03 → HU04 → HU05 · HU06 → HU07 → HU08
 
 Las versiones anteriores se conservan como historial; la vigente es siempre la de número mayor.
 
-### Casos de prueba funcionales por sprint
+### Casos de prueba funcionales
 
-| Carpeta | Casos | Versión vigente |
-| --- | --- | --- |
-| [pruebas-funcionales/sprint-01](pruebas-funcionales/sprint-01/) | 20 casos de HU01 y HU02 | v1.1 |
-| [pruebas-funcionales/sprint-02](pruebas-funcionales/sprint-02/) | 7 casos de HU03 y HU06 | v1.0 |
-| [pruebas-funcionales/sprint-03](pruebas-funcionales/sprint-03/) | 20 casos de HU01 a HU04 (correcciones y mejoras) y HU09 | v1.1 |
+La interfaz se rediseñó en el Sprint 5 (integrada en `develop` el 2 de diciembre de 2026). Las rutas, los botones y la navegación que citan los casos funcionales se toman de las Historias de usuario v1.4 y del Backlog v1.8, y las pruebas funcionales de todas las historias se ejecutan de nuevo sobre la nueva interfaz en `pruebas-funcionales/sprint-05/`.
+
+Los documentos de `sprint-01` a `sprint-04` se conservan como historial, pero no son vigentes: se ejecutaron sobre la interfaz anterior.
 
 La trazabilidad de las pruebas unitarias está en [`pruebas-unitarias/Pruebas_Unitarias_RideU.xlsx`](pruebas-unitarias/Pruebas_Unitarias_RideU.xlsx).
