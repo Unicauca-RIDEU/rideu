@@ -461,11 +461,72 @@ button, input, select, textarea, a { font: inherit; }
   color: #667085;
 }
 
-.perfil-grid {
+/* Mi vehículo: encabezado, estado y formulario en una sola columna centrada. */
+.vehiculo-columna {
+  width: min(720px, 100%);
+  margin: 0 auto;
+}
+
+.vehiculo-estado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  padding: 0.95rem 1.2rem;
+  border: 1px solid #d5e4ff;
+  border-radius: 1rem;
+  background: var(--cielo);
+  color: var(--azul-oscuro);
+}
+
+.vehiculo-estado-ok {
+  border-color: transparent;
+  background: var(--exito-fondo);
+  color: var(--exito);
+}
+
+.vehiculo-estado p {
   display: grid;
-  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
+  gap: 0.15rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.vehiculo-estado span {
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+
+.vehiculo-estado .boton,
+.vehiculo-estado .boton-contorno {
+  flex: none;
+  width: auto;
+  min-height: 2.6rem;
+  margin-top: 0;
+  padding: 0 1.2rem;
+}
+
+.vehiculo-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.3rem;
+}
+
+.vehiculo-acciones .boton,
+.vehiculo-acciones .boton-cancelar {
+  width: auto;
+  min-width: 10rem;
+  margin-top: 0;
+  padding: 0 1.5rem;
+}
+
+@media (max-width: 560px) {
+  .vehiculo-estado { flex-direction: column; align-items: stretch; }
+  .vehiculo-acciones { flex-direction: column-reverse; }
+  .vehiculo-acciones .boton,
+  .vehiculo-acciones .boton-cancelar { width: 100%; }
 }
 
 .perfil-lado,
@@ -1136,7 +1197,7 @@ button.boton-contorno.reservar-enlace {
   .exito-marca { justify-items: start; }
   .perfil-cuerpo { width: min(1120px, calc(100% - 2.4rem)); }
   .perfil-nav { flex-wrap: wrap; }
-  .perfil-grid, .campos { grid-template-columns: 1fr; }
+  .campos { grid-template-columns: 1fr; }
 }
 
 /* Evaluación heurística · ayuda, salir sin guardar y atajos para usuarios frecuentes */
@@ -1692,8 +1753,6 @@ button.boton-contorno.reservar-enlace {
 
 /* Paso 4 del rediseño · Panel principal */
 
-.panel-cuerpo .kicker { margin-top: 0.4rem; }
-
 .panel-cuerpo h1 { margin-top: 0.3rem; }
 
 .panel-grid {
@@ -1763,22 +1822,6 @@ button.boton-contorno.reservar-enlace {
 
 .panel-accion-principal:hover { border-color: transparent; background: var(--azul-oscuro); }
 
-.panel-gestion {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.4rem;
-  padding: 0.4rem 0.2rem 0;
-}
-
-.panel-gestion a {
-  color: var(--azul);
-  font-weight: 700;
-  font-size: 0.95rem;
-  text-decoration: none;
-}
-
-.panel-gestion a:hover { text-decoration: underline; }
-
 .panel-salir { margin: 2.5rem 0 0; }
 
 .boton-texto {
@@ -1818,9 +1861,10 @@ button.boton-contorno.reservar-enlace {
   align-items: start;
 }
 
+/* Al desplazarse, el panel queda centrado en la pantalla; si es más alto que ella, pegado arriba. */
 .buscar-lateral {
   position: sticky;
-  top: 1rem;
+  top: max(1rem, calc((100vh - var(--alto-lateral, 100vh)) / 2));
 }
 
 .boton-filtros { display: none; }
@@ -1988,7 +2032,7 @@ button.boton-contorno.reservar-enlace {
 
 /* En móvil la columna única puede encogerse por debajo del ancho mínimo de su contenido. */
 @media (max-width: 900px) {
-  .publicar-grid, .perfil-grid { grid-template-columns: minmax(0, 1fr); }
+  .publicar-grid { grid-template-columns: minmax(0, 1fr); }
   .persona-fila { flex-wrap: wrap; }
 }
 

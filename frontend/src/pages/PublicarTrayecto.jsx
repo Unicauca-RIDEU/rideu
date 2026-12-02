@@ -168,6 +168,7 @@ export default function PublicarTrayecto() {
         cupos: enteroOVacio(datos.cupos),
         aporte: aporteNumerico(datos.aporteSugerido),
       };
+  const textoPrevia = textoVistaPrevia({ bloqueado, publicado, errores, vista: vistaPrevia, cuposMaximos, carga });
 
   return (
     <div className="pantalla perfil">
@@ -400,9 +401,7 @@ export default function PublicarTrayecto() {
                 siglas={siglas}
                 publicado={Boolean(publicado)}
               />
-              <p className="pista-lado">
-                {textoVistaPrevia({ bloqueado, publicado, errores, vista: vistaPrevia, cuposMaximos, carga })}
-              </p>
+              {textoPrevia ? <p className="pista-lado">{textoPrevia}</p> : null}
             </aside>
           </div>
         ) : null}
@@ -477,7 +476,7 @@ function textoVistaPrevia({ bloqueado, publicado, errores, vista, cuposMaximos, 
   const completa =
     vista.origen && vista.destino && vista.fecha && vista.hora && vista.cupos !== "" && vista.aporte !== "";
   if (!completa) {
-    return "Completa los campos obligatorios para generar la vista previa de tu trayecto.";
+    return "";
   }
   const capacidad = carga.vehiculo?.capacidadPasajeros;
   return `Así verá la comunidad tu trayecto al publicarlo. Ofreces ${vista.cupos} cupos de ${capacidad} pasajeros.`;

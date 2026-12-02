@@ -36,6 +36,19 @@ export default function BuscarTrayecto() {
   const [recientes, setRecientes] = useState(() => busquedasRecientes(usuario?.id));
   const [favoritas, setFavoritas] = useState(() => busquedasFavoritas(usuario?.id));
   const resultados = useRef(null);
+  const lateral = useRef(null);
+
+  // El panel de filtros se mantiene centrado en la pantalla al desplazarse: el CSS
+  // necesita su altura, que cambia con los atajos o el botón «Limpiar filtros».
+  useEffect(() => {
+    const elemento = lateral.current;
+    if (!elemento || typeof ResizeObserver === "undefined") return undefined;
+    const observador = new ResizeObserver(() => {
+      elemento.style.setProperty("--alto-lateral", `${elemento.offsetHeight}px`);
+    });
+    observador.observe(elemento);
+    return () => observador.disconnect();
+  }, []);
 
   const consulta = parametros.toString();
   const aplicados = filtrosDe(parametros);
@@ -137,7 +150,7 @@ export default function BuscarTrayecto() {
         />
 
         <div className="buscar-layout">
-          <aside className="buscar-lateral">
+          <aside className="buscar-lateral" ref={lateral}>
             <button
               className="boton-filtros"
               type="button"

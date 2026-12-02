@@ -9,6 +9,8 @@ import TarjetaViaje from "../components/TarjetaViaje.jsx";
 import { IconoFlecha } from "../components/Iconos.jsx";
 import { pesos } from "../components/formatoTrayecto.js";
 
+const VIAJES_VISIBLES = 3;
+
 // Panel principal (/panel): lo primero que ve la persona al iniciar sesión.
 // Muestra su próximo viaje con la acción que necesita y las dos tareas principales: buscar y publicar.
 export default function Panel() {
@@ -56,46 +58,50 @@ export default function Panel() {
     };
   }, [navigate]);
 
-  const [siguiente, ...restantes] = proximos.lista;
+  // Se muestran los tres viajes más cercanos; el resto queda en el historial.
+  const visibles = proximos.lista.slice(0, VIAJES_VISIBLES);
+  const restantes = proximos.lista.length - visibles.length;
 
   return (
     <div className="pantalla perfil">
       <EncabezadoSesion usuario={usuario} activo="Inicio" />
 
       <main className="perfil-cuerpo panel-cuerpo">
-        <p className="kicker">Panel principal</p>
         <h1>Hola, {primerNombre}</h1>
         <p className="perfil-intro">¿Compartimos el camino a la U?</p>
 
         <div className="panel-grid">
           <section aria-labelledby="proximo-viaje" className="panel-proximo">
             <h2 id="proximo-viaje" className="titulo-lado">
-              Tu próximo viaje
+              Tus próximos viajes
             </h2>
-            {proximos.estado === "cargando" ? <Cargando>Buscando tu próximo viaje…</Cargando> : null}
+            {proximos.estado === "cargando" ? <Cargando>Buscando tus próximos viajes…</Cargando> : null}
             {proximos.estado === "error" ? (
               <p className="pista-lado">
                 No pudimos cargar tus viajes. Puedes consultarlos en el <Link to="/historial">historial</Link>.
               </p>
             ) : null}
-            {proximos.estado === "listo" && !siguiente ? (
+            {proximos.estado === "listo" && visibles.length === 0 ? (
               <Tarjeta className="panel-sin-viajes">
                 <p>No tienes viajes próximos.</p>
                 <p className="pista-lado">Busca un trayecto hacia tu sede o publica el tuyo.</p>
               </Tarjeta>
             ) : null}
-            {siguiente ? (
+            {visibles.length > 0 ? (
               <>
-                <TarjetaViaje
-                  viaje={siguiente.datos}
-                  estado={siguiente.rol === "pasajero" ? "Tu reserva" : "Tu trayecto"}
-                  tono={tonoDeEstado(siguiente.datos.estado_historial)}
-                  detalle={detalleDe(siguiente)}
-                  acciones={accionDe(siguiente)}
-                />
+                {visibles.map((viaje) => (
+                  <TarjetaViaje
+                    key={`${viaje.rol}-${viaje.datos.id}`}
+                    viaje={viaje.datos}
+                    estado={viaje.rol === "pasajero" ? "Tu reserva" : "Tu trayecto"}
+                    tono={tonoDeEstado(viaje.datos.estado_historial)}
+                    detalle={detalleDe(viaje)}
+                    acciones={accionDe(viaje)}
+                  />
+                ))}
                 <Link className="enlace-secundario panel-mas" to="/historial">
-                  {restantes.length > 0
-                    ? `Ver ${restantes.length === 1 ? "1 viaje próximo más" : `${restantes.length} viajes próximos más`} en el historial`
+                  {restantes > 0
+                    ? `Ver ${restantes === 1 ? "1 viaje próximo más" : `${restantes} viajes próximos más`} en el historial`
                     : "Ver todo el historial"}
                 </Link>
               </>
@@ -127,12 +133,6 @@ export default function Panel() {
                 <IconoFlecha />
               </Link>
             )}
-
-            <nav className="panel-gestion" aria-label="Gestionar mis viajes">
-              <Link to="/reservas/cancelar">Mis reservas</Link>
-              {habilitado ? <Link to="/trayectos/editar">Mis trayectos</Link> : null}
-              <Link to="/historial">Historial</Link>
-            </nav>
           </section>
         </div>
 
