@@ -40,6 +40,9 @@ Las versiones anteriores se conservan como historial; la vigente es siempre la d
 | --- | --- | --- |
 | [pruebas-funcionales/sprint-01](pruebas-funcionales/sprint-01/) | 20 casos de HU01 y HU02 | v1.1 |
 | [pruebas-funcionales/sprint-02](pruebas-funcionales/sprint-02/) | 7 casos de HU03 y HU06 | v1.0 |
-| [pruebas-funcionales/sprint-03](pruebas-funcionales/sprint-03/) | 20 casos de HU01 a HU04 (correcciones y mejoras) y HU09 | v1.1 |
+| [pruebas-funcionales/sprint-03](pruebas-funcionales/sprint-03/) | 20 casos de HU01 a HU04 (correcciones y mejoras) y HU09 | v1.0 |
+| [pruebas-funcionales/sprint-04](pruebas-funcionales/sprint-04/) | 8 casos de HU07, HU09 (reservas), HU10 y HU11: 6 pasan y 2 bloqueados | v1.0 |
+
+Desde el Sprint 3, el registro Excel de cada sprint es acumulado: incluye los casos de los sprints anteriores y se puede filtrar por sprint en la hoja «Resumen».
 
 La trazabilidad de las pruebas unitarias está en [`pruebas-unitarias/Pruebas_Unitarias_RideU.xlsx`](pruebas-unitarias/Pruebas_Unitarias_RideU.xlsx).
