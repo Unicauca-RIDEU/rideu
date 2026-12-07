@@ -19,6 +19,7 @@ Dependencias: HU01 → HU02 → HU03 → HU04 → HU05 · HU06 → HU07 → HU08
 | Documento | Contenido |
 | --- | --- |
 | [Migración a Oracle](migracion-oracle/) | Cambio de PostgreSQL a Oracle Database: equivalencias del modelo y de las consultas, pruebas ejecutadas y pendientes |
+| [Manual técnico para la mesa de ayuda](mesa-de-ayuda/) | Arquitectura, puesta en marcha del release, catálogo de mensajes, problemas frecuentes, consultas de diagnóstico y escalamiento |
 
 ## Documentos del proyecto
 
