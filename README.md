@@ -164,6 +164,7 @@ Las rutas con sesión exigen el encabezado `Authorization: Bearer <token>`; el t
 | `POST /api/reservas/:id/cancelacion` | HU08 | Sí | Cancela una reserva propia antes de que inicie el trayecto, libera el cupo y avisa al conductor por correo; con el trayecto iniciado responde 409 |
 | `GET /api/reservas/:id/contacto-conductor` | HU10 | Sí | Enlace `wa.me` del conductor de una reserva confirmada del usuario; si el número no es válido, indica que el contacto no está disponible |
 | `GET /api/historial` | HU09 | Sí | Trayectos publicados y reservas del usuario, con estado «Pendiente» o «Completado» |
+| `POST /api/chat` | HU12 | Sí | Asistente Rodi (chatbot por reglas): recibe `{ "mensaje" }` (máximo 300 caracteres) y responde con texto, botones de opciones, un enlace a la pantalla indicada y, si es una búsqueda, hasta cinco trayectos. Solo consulta datos |
 
 ## Estructura
 

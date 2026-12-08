@@ -25,8 +25,8 @@ Dependencias: HU01 → HU02 → HU03 → HU04 → HU05 · HU06 → HU07 → HU08
 
 | Carpeta | Contenido | Versión vigente |
 | --- | --- | --- |
-| [backlog](backlog/) | Product Backlog y Planning Poker | v1.8 |
-| [historias-usuario](historias-usuario/) | Historias de usuario y criterios de aceptación (Dado / Cuando / Entonces) | v1.4 |
+| [backlog](backlog/) | Product Backlog y Planning Poker | v1.9 |
+| [historias-usuario](historias-usuario/) | Historias de usuario y criterios de aceptación (Dado / Cuando / Entonces) | v1.5 |
 | [storymapping](storymapping/) | Mapa de historias de usuario | — |
 | [pruebas-funcionales](pruebas-funcionales/) | Casos de prueba funcionales, un documento Word y un registro Excel por sprint | Ver la tabla siguiente |
 | [pruebas-unitarias](pruebas-unitarias/) | Registro y trazabilidad de las pruebas unitarias (UT-NN) y de los casos de ajuste (CU-NN) | — |
