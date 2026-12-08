@@ -1,0 +1,5 @@
+Solicitud simultánea (Paula Andrea Ruiz Quintero) a POST /api/trayectos/59f8f9a7-d226-49f6-8fe0-7f78e78d928f/reservas
+status: 201  creado_en: 2026-12-08T21:59:48.610Z
+mensaje: Reserva confirmada. Tu cupo quedó asegurado.
+trayecto: cupos 2, cupos_reservados 2, cupos_disponibles 0
+Segunda solicitud (Sofía Rivera Campo, desde la pantalla): rechazada con «No se creó la reserva porque el cupo ya fue asignado.»

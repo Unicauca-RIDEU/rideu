@@ -1,0 +1,10 @@
+
+> rideu-backend@0.1.0 dev
+> node --watch src/server.js
+
+Correo de verificación en modo console.
+API de Ride U en http://localhost:3000
+[Ride U] Enlace de verificación para regresion.trece@unicauca.edu.co: http://localhost:5173/registro/verificacion?token=715692df9be5cf986b486d6e8d6f8c6d0044b9949e726b4a194b74a2ff96c3b4
+[Ride U] Aviso de reserva cancelada para prueba.conductora@unicauca.edu.co: Santiago Guzmán Velasco liberó 1 cupo en Barrio Bello Horizonte → Facultad de Ingeniería Electrónica y Telecomunicaciones, 2026-12-09 a las 06:30.
+[Ride U] Aviso de trayecto cancelado para prueba.pasajera@unicauca.edu.co: La Esmeralda → Facultad de Ingeniería Electrónica y Telecomunicaciones, 2026-12-10 a las 06:45.
+[Ride U] Aviso de trayecto cancelado para prueba.pasajero@unicauca.edu.co: La Esmeralda → Facultad de Ingeniería Electrónica y Telecomunicaciones, 2026-12-10 a las 06:45.

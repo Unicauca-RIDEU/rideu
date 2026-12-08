@@ -1,0 +1,16 @@
+
+Sesiones antes (prueba.licencia@unicauca.edu.co):
+
+ (index)  creado                        expira                        estado    
+
+ 0        '2026-12-08 17:02:45 -05:00'  '2026-12-08 17:11:22 -05:00'  'VENCIDA' 
+
+
+Filas actualizadas: 1
+
+Sesiones después (prueba.licencia@unicauca.edu.co):
+
+ (index)  creado                        expira                        estado    
+
+ 0        '2026-12-08 17:02:45 -05:00'  '2026-12-08 17:11:45 -05:00'  'VENCIDA' 
+
