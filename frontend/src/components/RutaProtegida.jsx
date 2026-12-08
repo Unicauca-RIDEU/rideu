@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { obtenerSesion, tokenSesion } from "../services/auth.js";
+import ChatRodi from "./ChatRodi.jsx";
 
 export default function RutaProtegida() {
   const [estado, setEstado] = useState(tokenSesion() ? "cargando" : "sin-sesion");
@@ -29,5 +30,10 @@ export default function RutaProtegida() {
 
   if (estado === "sin-sesion") return <Navigate to="/login" replace />;
   if (estado === "cargando") return null;
-  return <Outlet context={{ usuario }} />;
+  return (
+    <>
+      <Outlet context={{ usuario }} />
+      <ChatRodi usuario={usuario} />
+    </>
+  );
 }
