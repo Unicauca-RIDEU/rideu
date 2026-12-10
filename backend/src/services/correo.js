@@ -136,6 +136,8 @@ async function enviarPorSmtp(mensaje, config) {
   const transporter = nodemailer.createTransport({
     host: config.smtpHost,
     port: config.smtpPort,
+    // El puerto 465 usa TLS directo; los demás (587, 2525) negocian STARTTLS.
+    secure: config.smtpPort === 465,
     auth: config.smtpUser
       ? { user: config.smtpUser, pass: config.smtpPass }
       : undefined,
